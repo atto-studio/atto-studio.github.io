@@ -16,6 +16,14 @@ Documents verified capabilities and clearly labels roadmap items.
 - Installation and usage guides
 - Contributor and integration documentation
 
+## Security and correctness requirements
+
+Distinguish roadmap from shipped features; avoid invented screenshots, benchmarks and installation commands; document privacy implications.
+
+## Qualification criteria
+
+Check internal links, accessibility and release claims against actual artifacts. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Publish a static documentation preview without claiming unreleased functionality.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
