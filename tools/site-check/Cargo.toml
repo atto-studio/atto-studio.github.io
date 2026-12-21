@@ -1,0 +1,13 @@
+[package]
+name = "site-check"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+all = "deny"
