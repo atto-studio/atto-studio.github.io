@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Atto Studio documentation preview: architecture, repository status and contribution guidance.">
+  <title>Status · Atto Studio</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Atto Studio</a>
+    <nav aria-label="Primary">
+      <ul><li><a href="index.html">Overview</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="status.html" aria-current="page">Status</a></li><li><a href="contributing.html">Contributing</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Status and evidence</h1>
+<p class="lead">Every entry below distinguishes executed local evidence from release work that remains on the roadmap.</p>
+<div class="callout">
+  <p><strong>Scope of evidence:</strong> local validation was executed on macOS arm64. Other platforms are unexecuted unless a repository README states otherwise. Queued, skipped or unavailable checks are reported as <code>NOT_EXECUTED</code> and are never counted as verified.</p>
+</div>
+<table>
+  <thead><tr><th scope="col">Repository</th><th scope="col">Local evidence</th><th scope="col">Executed locally</th><th scope="col">Release work</th></tr></thead>
+  <tbody>
+<tr><td><a href="https://github.com/atto-studio/atto-studio.rs" rel="noopener noreferrer"><code>atto-studio.rs</code></a></td><td>Scaffold library, CLI and Atto tool fixtures with local tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-harness.rs" rel="noopener noreferrer"><code>atto-harness.rs</code></a></td><td>Bounded harness with cancellation and recovery tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-agent.rs" rel="noopener noreferrer"><code>atto-agent.rs</code></a></td><td>Lifecycle, epoch fencing and JSONL journal recovery tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-agent-protocol" rel="noopener noreferrer"><code>atto-studio-agent-protocol</code></a></td><td>Protocol schemas and transcript fixtures with local tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-protocol.rs" rel="noopener noreferrer"><code>atto-studio-protocol.rs</code></a></td><td>Hello, patch and acknowledgement fixtures with local tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-models.rs" rel="noopener noreferrer"><code>atto-studio-models.rs</code></a></td><td>Mock provider, consent gate, fallback and usage metering tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-mcp.rs" rel="noopener noreferrer"><code>atto-studio-mcp.rs</code></a></td><td>Bounded MCP message handling tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-memory.rs" rel="noopener noreferrer"><code>atto-studio-memory.rs</code></a></td><td>SQLite WAL, retention, scoping and compaction tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-server.rs" rel="noopener noreferrer"><code>atto-studio-server.rs</code></a></td><td>Quota, idempotency, epoch fencing and recovery tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-remote.rs" rel="noopener noreferrer"><code>atto-studio-remote.rs</code></a></td><td>Host pinning, CAS revisions, chunk digests and PTY bounds tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-collab.rs" rel="noopener noreferrer"><code>atto-studio-collab.rs</code></a></td><td>Convergence, offline reconciliation, presence and authorization tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-sandbox.rs" rel="noopener noreferrer"><code>atto-studio-sandbox.rs</code></a></td><td>Path, symlink, atomic write, allowlist and audit log tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-extensions.rs" rel="noopener noreferrer"><code>atto-studio-extensions.rs</code></a></td><td>Manifest, permission and deterministic mock-runtime tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-registry.rs" rel="noopener noreferrer"><code>atto-studio-registry.rs</code></a></td><td>Ed25519 signatures, archive bounds, resolution and revocation tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-distribution" rel="noopener noreferrer"><code>atto-studio-distribution</code></a></td><td>Manifest, checksum, rollback, recovery and CLI tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-code.rs" rel="noopener noreferrer"><code>atto-code.rs</code></a></td><td>Patch digest, approval, exit code and redaction tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-eval.rs" rel="noopener noreferrer"><code>atto-studio-eval.rs</code></a></td><td>Public/private fixtures and mock benchmark scoring tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-benchmarks" rel="noopener noreferrer"><code>atto-studio-benchmarks</code></a></td><td>Raw sample statistics, failed runs and baseline honesty tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-formal" rel="noopener noreferrer"><code>atto-studio-formal</code></a></td><td>Revision, permission and cancellation model checks with negative controls.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-integration.rs" rel="noopener noreferrer"><code>atto-studio-integration.rs</code></a></td><td>Pinned revision, verdict classification and report tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-skills" rel="noopener noreferrer"><code>atto-studio-skills</code></a></td><td>Manifest, permission intersection and injection fixture tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio-themes" rel="noopener noreferrer"><code>atto-studio-themes</code></a></td><td>WCAG contrast, schema and bounded asset tests.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/atto-studio.github.io" rel="noopener noreferrer"><code>atto-studio.github.io</code></a></td><td>Link, claim and security checker for the site itself.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+<tr><td><a href="https://github.com/atto-studio/.github" rel="noopener noreferrer"><code>.github</code></a></td><td>Governance validator passing over the organization policy files.</td><td><span class="badge ok">VERIFIED LOCALLY</span></td><td><span class="badge plan">ROADMAP</span></td></tr>
+  </tbody>
+</table>
+<h2>Explicit non-claims</h2>
+<ul>
+  <li>No published release binaries, version tags or installation commands exist yet.</li>
+  <li>No screenshots, benchmarks or availability numbers are invented; benchmark tooling records raw samples and leaves baselines empty unless explicitly supplied.</li>
+  <li>The formal crate checks bounded abstract models with an in-crate explicit-state checker; exported SMT-LIB and TLA+ artifacts are marked <code>NOT_EXECUTED</code>.</li>
+  <li>No license has been granted; public repository visibility is not a license.</li>
+</ul>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>Static documentation preview. No production release, installer or hosted service is claimed. Licensing remains pending; public visibility is not a license grant.</p>
+    <p><a href="https://github.com/atto-studio" rel="noopener noreferrer">atto-studio organization</a> · <a href="https://github.com/atto-lang" rel="noopener noreferrer">atto-lang language and tooling</a></p>
+  </div>
+</footer>
+</body>
+</html>

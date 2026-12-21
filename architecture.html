@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Atto Studio documentation preview: architecture, repository status and contribution guidance.">
+  <title>Architecture · Atto Studio</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Atto Studio</a>
+    <nav aria-label="Primary">
+      <ul><li><a href="index.html">Overview</a></li><li><a href="architecture.html" aria-current="page">Architecture</a></li><li><a href="status.html">Status</a></li><li><a href="contributing.html">Contributing</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Architecture</h1>
+<p class="lead">The architecture keeps desktop, execution, services, security and tooling boundaries explicit so evidence can be attributed to the owning repository.</p>
+<h2>Layers</h2>
+<div class="grid">
+  <article class="card"><h3>Desktop and execution</h3><p><code>atto-studio.rs</code>, <code>atto-harness.rs</code> and <code>atto-agent.rs</code> own the workspace model, execution loop and agent lifecycle. They are scaffolds with local tests; the desktop UI shell is roadmap work.</p></article>
+  <article class="card"><h3>Contracts and models</h3><p><code>atto-studio-protocol.rs</code>, <code>atto-studio-agent-protocol</code> and <code>atto-studio-models.rs</code> define versioned message contracts, transcript fixtures and provider abstractions with mock streaming providers.</p></article>
+  <article class="card"><h3>Services and collaboration</h3><p><code>atto-studio-server.rs</code>, <code>atto-studio-remote.rs</code>, <code>atto-studio-collab.rs</code>, <code>atto-studio-mcp.rs</code> and <code>atto-studio-memory.rs</code> cover durable jobs, pinned remote sessions, CRDT collaboration, MCP handling and workspace-scoped memory.</p></article>
+  <article class="card"><h3>Security and distribution</h3><p><code>atto-studio-sandbox.rs</code>, <code>atto-studio-extensions.rs</code>, <code>atto-studio-registry.rs</code> and <code>atto-studio-distribution</code> enforce deny-by-default policies, bounded manifests, Ed25519 signatures, checksum verification and rollback protection.</p></article>
+  <article class="card"><h3>Language and content</h3><p>Atto-language tooling is represented by small <code>.atto</code> fixtures in select repositories and by the declarative skill and theme packages. Canonical compiler work stays in the atto-lang organization rather than being duplicated here.</p></article>
+  <article class="card"><h3>Evidence and governance</h3><p><code>atto-code.rs</code>, <code>atto-studio-eval.rs</code>, <code>atto-studio-benchmarks</code>, <code>atto-studio-formal</code>, <code>atto-studio-integration.rs</code> and <code>.github</code> own reproducible qualification, honest status classification and organization policy.</p></article>
+</div>
+<h2>Shared engineering rules</h2>
+<ul>
+  <li>Local-first operation, explicit permissions and bounded input sizes.</li>
+  <li>No <code>unsafe</code> in library and binary sources; no panicking unwraps in source paths.</li>
+  <li>Structured errors that do not echo secrets or unbounded untrusted content.</li>
+  <li>Filesystem paths validated against traversal and symlink escapes; subprocesses receive argument vectors, never shell strings.</li>
+  <li>Evidence is labeled <code>VERIFIED</code>, <code>FAILED</code> or <code>NOT_EXECUTED</code>; unavailable checks are never counted as success.</li>
+</ul>
+<h2>Language and stdlib</h2>
+<p>Atto language syntax, compiler behavior and developer services are owned upstream by <a href="https://github.com/atto-lang" rel="noopener noreferrer">atto-lang</a>. Bundled fixtures use the documented <code>use namespace</code>, <code>import * as</code> and <code>pub fnc main(): int</code> forms. Nothing here claims a published stdlib package or release toolchain.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>Static documentation preview. No production release, installer or hosted service is claimed. Licensing remains pending; public visibility is not a license grant.</p>
+    <p><a href="https://github.com/atto-studio" rel="noopener noreferrer">atto-studio organization</a> · <a href="https://github.com/atto-lang" rel="noopener noreferrer">atto-lang language and tooling</a></p>
+  </div>
+</footer>
+</body>
+</html>
