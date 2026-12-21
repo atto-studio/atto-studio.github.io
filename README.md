@@ -4,7 +4,7 @@ Official website and documentation for [Atto Studio](https://github.com/atto-stu
 
 ## Status
 
-> Status: static documentation preview site with four pages, no scripts, light/dark accessible CSS and a standard-library site checker. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: static documentation site with four pages, no scripts, light/dark accessible CSS and a standard-library site checker. It is deployed to GitHub Pages at https://atto-studio.github.io; no product release is published. Remote CI passed on `ubuntu-latest`; Windows was not exercised.
 
 ## Implementation status
 
@@ -37,14 +37,15 @@ The checker has no third-party dependencies and makes no network requests by def
 | --- | --- |
 | Site checker: `python3 scripts/check_site.py` | VERIFIED (4 pages, 26 external links, 24 repositories, 0 errors) |
 | Optional live external link check `python3 scripts/check_site.py --check-external` | NOT_EXECUTED: no network check was run |
-| GitHub Pages deployment | NOT_EXECUTED: site is not deployed |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
+| GitHub Pages deployment | VERIFIED (deployment run 50699917542 passed; https://atto-studio.github.io returned HTTP 200 on 2026-12-20) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699920464 passed for revision `a90e83c383fbe95846377bf160665147298201b7`) |
+| Windows runs | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
-- The site is a static preview only; it is not deployed to GitHub Pages and no live site or domain is claimed.
+- The site is a static documentation preview deployed to GitHub Pages; no product release, installer or hosted application service is claimed.
 - Roadmap items are explicitly labeled; no release binaries, installers, screenshots, benchmarks or hosted service are claimed.
-- GitHub Actions workflow execution on remote runners is NOT_EXECUTED.
+- GitHub Actions site checks passed on `ubuntu-latest`; Windows was not exercised.
 
 
 ## Scope and ownership
