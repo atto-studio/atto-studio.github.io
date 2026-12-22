@@ -1,0 +1,173 @@
+{
+  "generated_for": "atto-studio organization documentation preview",
+  "repositories": [
+    {
+      "name": "atto-studio.rs",
+      "summary": "Desktop IDE workspace for source, agent chat and terminal tabs.",
+      "group": "core",
+      "status": "verified-local",
+      "evidence": "Scaffold library, CLI and Atto tool fixtures with local tests."
+    },
+    {
+      "name": "atto-harness.rs",
+      "summary": "Model-independent execution loop and event contracts.",
+      "group": "core",
+      "status": "verified-local",
+      "evidence": "Bounded harness with cancellation and recovery tests."
+    },
+    {
+      "name": "atto-agent.rs",
+      "summary": "Supervised agent lifecycle, mailbox and capability delegation.",
+      "group": "core",
+      "status": "verified-local",
+      "evidence": "Lifecycle, epoch fencing and JSONL journal recovery tests."
+    },
+    {
+      "name": "atto-studio-agent-protocol",
+      "summary": "Agent protocol fixtures and transcript validation.",
+      "group": "core",
+      "status": "verified-local",
+      "evidence": "Protocol schemas and transcript fixtures with local tests."
+    },
+    {
+      "name": "atto-studio-protocol.rs",
+      "summary": "Versioned internal protocol contracts.",
+      "group": "core",
+      "status": "verified-local",
+      "evidence": "Hello, patch and acknowledgement fixtures with local tests."
+    },
+    {
+      "name": "atto-studio-models.rs",
+      "summary": "Model provider abstraction with streaming and redaction.",
+      "group": "core",
+      "status": "verified-local",
+      "evidence": "Mock provider, consent gate, fallback and usage metering tests."
+    },
+    {
+      "name": "atto-studio-mcp.rs",
+      "summary": "Model Context Protocol client/server surface.",
+      "group": "services",
+      "status": "verified-local",
+      "evidence": "Bounded MCP message handling tests."
+    },
+    {
+      "name": "atto-studio-memory.rs",
+      "summary": "Workspace-scoped durable memory with provenance.",
+      "group": "services",
+      "status": "verified-local",
+      "evidence": "SQLite WAL, retention, scoping and compaction tests."
+    },
+    {
+      "name": "atto-studio-server.rs",
+      "summary": "Tenant-aware job service with durable state.",
+      "group": "services",
+      "status": "verified-local",
+      "evidence": "Quota, idempotency, epoch fencing and recovery tests."
+    },
+    {
+      "name": "atto-studio-remote.rs",
+      "summary": "Pinned remote sessions, chunked sync and PTY control.",
+      "group": "services",
+      "status": "verified-local",
+      "evidence": "Host pinning, CAS revisions, chunk digests and PTY bounds tests."
+    },
+    {
+      "name": "atto-studio-collab.rs",
+      "summary": "Human/agent collaborative editing with a CRDT.",
+      "group": "services",
+      "status": "verified-local",
+      "evidence": "Convergence, offline reconciliation, presence and authorization tests."
+    },
+    {
+      "name": "atto-studio-sandbox.rs",
+      "summary": "Deny-by-default filesystem, network and process sandbox.",
+      "group": "security",
+      "status": "verified-local",
+      "evidence": "Path, symlink, atomic write, allowlist and audit log tests."
+    },
+    {
+      "name": "atto-studio-extensions.rs",
+      "summary": "Extension manifests, permissions and bounded runtime model.",
+      "group": "security",
+      "status": "verified-local",
+      "evidence": "Manifest, permission and deterministic mock-runtime tests."
+    },
+    {
+      "name": "atto-studio-registry.rs",
+      "summary": "Signed package registry with scoped resolution.",
+      "group": "security",
+      "status": "verified-local",
+      "evidence": "Ed25519 signatures, archive bounds, resolution and revocation tests."
+    },
+    {
+      "name": "atto-studio-distribution",
+      "summary": "Signed release manifests and rollback-safe updates.",
+      "group": "security",
+      "status": "verified-local",
+      "evidence": "Manifest, checksum, rollback, recovery and CLI tests."
+    },
+    {
+      "name": "atto-code.rs",
+      "summary": "CLI coding workflow with isolated worktrees.",
+      "group": "tooling",
+      "status": "verified-local",
+      "evidence": "Patch digest, approval, exit code and redaction tests."
+    },
+    {
+      "name": "atto-studio-eval.rs",
+      "summary": "Evaluation fixtures and deterministic scoring harness.",
+      "group": "tooling",
+      "status": "verified-local",
+      "evidence": "Public/private fixtures and mock benchmark scoring tests."
+    },
+    {
+      "name": "atto-studio-benchmarks",
+      "summary": "Reproducible benchmark evidence harness.",
+      "group": "tooling",
+      "status": "verified-local",
+      "evidence": "Raw sample statistics, failed runs and baseline honesty tests."
+    },
+    {
+      "name": "atto-studio-formal",
+      "summary": "Bounded formal assurance models and artifacts.",
+      "group": "tooling",
+      "status": "verified-local",
+      "evidence": "Revision, permission and cancellation model checks with negative controls."
+    },
+    {
+      "name": "atto-studio-integration.rs",
+      "summary": "Cross-repository qualification evidence.",
+      "group": "tooling",
+      "status": "verified-local",
+      "evidence": "Pinned revision, verdict classification and report tests."
+    },
+    {
+      "name": "atto-studio-skills",
+      "summary": "Declarative, untrusted agent skill packages.",
+      "group": "content",
+      "status": "verified-local",
+      "evidence": "Manifest, permission intersection and injection fixture tests."
+    },
+    {
+      "name": "atto-studio-themes",
+      "summary": "Accessible light and dark theme schemas.",
+      "group": "content",
+      "status": "verified-local",
+      "evidence": "WCAG contrast, schema and bounded asset tests."
+    },
+    {
+      "name": "atto-studio.github.io",
+      "summary": "This honest static documentation preview.",
+      "group": "governance",
+      "status": "verified-local",
+      "evidence": "Link, claim and security checker for the site itself."
+    },
+    {
+      "name": ".github",
+      "summary": "Organization governance, security and contribution policy.",
+      "group": "governance",
+      "status": "verified-local",
+      "evidence": "Governance validator passing over the organization policy files."
+    }
+  ]
+}

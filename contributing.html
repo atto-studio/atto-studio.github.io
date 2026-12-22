@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Atto Studio documentation preview: architecture, repository status and contribution guidance.">
+  <title>Contributing · Atto Studio</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Atto Studio</a>
+    <nav aria-label="Primary">
+      <ul><li><a href="index.html">Overview</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="status.html">Status</a></li><li><a href="contributing.html" aria-current="page">Contributing</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Contributing</h1>
+<p class="lead">Contributions should keep claims aligned with executed evidence.</p>
+<h2>Guidelines</h2>
+<ul>
+  <li>Use focused pull requests with tests for positive and negative paths.</li>
+  <li>Document limitations, unexecuted platforms and known refinement gaps.</li>
+  <li>Never claim support, performance or compatibility without recorded commands and outcomes.</li>
+  <li>Do not add a license file while licensing remains pending; public visibility is not a license grant.</li>
+  <li>Never commit credentials, signing seeds or private source. Distribution signing keys are supplied externally by callers.</li>
+</ul>
+<h2>Reporting issues and vulnerabilities</h2>
+<p>Open repository issues for ordinary bugs and specification questions. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is still pending, so do not disclose exploit details in a public issue before coordinating.</p>
+<h2>Documentation site checks</h2>
+<p>This site is static HTML and CSS with no scripts. The standard-library Python checker validates internal links, anchor targets, external link safety, accessibility basics, repository data completeness and forbidden release claims.</p>
+<pre><code>python3 scripts/check_site.py</code></pre>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>Static documentation preview. No production release, installer or hosted service is claimed. Licensing remains pending; public visibility is not a license grant.</p>
+    <p><a href="https://github.com/atto-studio" rel="noopener noreferrer">atto-studio organization</a> · <a href="https://github.com/atto-lang" rel="noopener noreferrer">atto-lang language and tooling</a></p>
+  </div>
+</footer>
+</body>
+</html>
