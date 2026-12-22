@@ -1,8 +1,7 @@
 //! Integration tests for the `site-check` crate.
 
 use site_check::{
-    check_repo, count_repository_entries, has_csp_meta, has_script_tag, PAGES,
-    REPOSITORIES_JSON,
+    check_repo, count_repository_entries, has_csp_meta, has_script_tag, PAGES, REPOSITORIES_JSON,
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -12,10 +11,7 @@ static COUNTER: AtomicUsize = AtomicUsize::new(0);
 
 fn temp_root() -> PathBuf {
     let id = COUNTER.fetch_add(1, Ordering::SeqCst);
-    let root = std::env::temp_dir().join(format!(
-        "site-check-test-{}-{id}",
-        std::process::id()
-    ));
+    let root = std::env::temp_dir().join(format!("site-check-test-{}-{id}", std::process::id()));
     let _ = fs::remove_dir_all(&root);
     fs::create_dir_all(&root).expect("create temp root");
     root
@@ -39,12 +35,14 @@ fn repositories_json(count: usize) -> String {
         ));
     }
     // Drop the trailing comma on the last entry.
-    if let Some(last) = entries.char_indices().rev().find(|(_, c)| !c.is_whitespace()) {
+    if let Some(last) = entries
+        .char_indices()
+        .rev()
+        .find(|(_, c)| !c.is_whitespace())
+    {
         entries.truncate(last.0);
     }
-    format!(
-        "{{\n  \"generated_for\": \"test\",\n  \"repositories\": [\n{entries}\n  ]\n}}\n"
-    )
+    format!("{{\n  \"generated_for\": \"test\",\n  \"repositories\": [\n{entries}\n  ]\n}}\n")
 }
 
 fn populate_good(root: &Path) {
@@ -78,7 +76,11 @@ fn fails_when_a_page_is_missing() {
 fn fails_when_csp_meta_is_missing() {
     let root = temp_root();
     populate_good(&root);
-    write_file(&root, "index.html", "<html><head></head><body>x</body></html>");
+    write_file(
+        &root,
+        "index.html",
+        "<html><head></head><body>x</body></html>",
+    );
     let report = check_repo(&root);
     assert!(!report.is_ok());
     assert!(report
@@ -128,9 +130,18 @@ fn csp_and_script_helpers_are_case_insensitive() {
 fn counts_repository_entries_and_rejects_unbalanced_json() {
     assert_eq!(count_repository_entries(&repositories_json(24)), Some(24));
     assert_eq!(count_repository_entries(&repositories_json(0)), Some(0));
-    assert_eq!(count_repository_entries("{\"repositories\": [{\"name\": \"a\"}"), None);
-    assert_eq!(count_repository_entries("{\"repositories\": [{\"name\": \"a\"}]]}"), None);
-    assert_eq!(count_repository_entries("{\"repositories\": [{\"name\": \"unterminated}"), None);
+    assert_eq!(
+        count_repository_entries("{\"repositories\": [{\"name\": \"a\"}"),
+        None
+    );
+    assert_eq!(
+        count_repository_entries("{\"repositories\": [{\"name\": \"a\"}]]}"),
+        None
+    );
+    assert_eq!(
+        count_repository_entries("{\"repositories\": [{\"name\": \"unterminated}"),
+        None
+    );
     // A "name" key outside the repositories array depth is not counted.
     assert_eq!(
         count_repository_entries("{\"name\": \"top\", \"repositories\": [{\"name\": \"a\"}]}"),

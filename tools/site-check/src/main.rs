@@ -14,7 +14,10 @@ use site_check::check_repo;
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() != 2 {
-        eprintln!("usage: {} <repo-root>", args.first().map_or("site-check", String::as_str));
+        eprintln!(
+            "usage: {} <repo-root>",
+            args.first().map_or("site-check", String::as_str)
+        );
         return ExitCode::from(2);
     }
 
